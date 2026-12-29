@@ -30,11 +30,10 @@ public class StudentHistoryController {
             UserContext ctx = UserContextHolder.getContext();
             Integer userId = ctx.getUserId();
 
-            if (page < 1) {
-                return ResponseEntity.badRequest().body(Map.of("message", "La página debe ser mayor o igual a 1"));
-            }
-            if (size < 1 || size > 100) {
-                return ResponseEntity.badRequest().body(Map.of("message", "El tamaño debe estar entre 1 y 100"));
+            ResponseEntity<?> paginationError = validatePagination(page, size);
+
+            if (paginationError != null) {
+                return paginationError;
             }
             if (periodId != null && periodId <= 0) {
                 return ResponseEntity.badRequest().body(Map.of("message", "ID de periodo inválido"));
@@ -62,11 +61,10 @@ public class StudentHistoryController {
             UserContext ctx = UserContextHolder.getContext();
             Integer userId = ctx.getUserId();
 
-            if (page < 1) {
-                return ResponseEntity.badRequest().body(Map.of("message", "La página debe ser mayor o igual a 1"));
-            }
-            if (size < 1 || size > 100) {
-                return ResponseEntity.badRequest().body(Map.of("message", "El tamaño debe estar entre 1 y 100"));
+            ResponseEntity<?> paginationError = validatePagination(page, size);
+
+            if (paginationError != null) {
+                return paginationError;
             }
 
             StudentHistorySessionsPageDTO response = studentHistoryService.getPreviousSessions(userId, page, size,
@@ -77,5 +75,18 @@ public class StudentHistoryController {
             return ResponseEntity.status(500)
                     .body(Map.of("message", "Error al obtener las sesiones anteriores: " + e.getMessage()));
         }
+    }
+    private ResponseEntity<?> validatePagination(Integer page, Integer size) {
+        if (page < 1) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("message", "La página debe ser mayor o igual a 1"));
+        }
+
+        if (size < 1 || size > 100) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("message", "El tamaño debe estar entre 1 y 100"));
+        }
+
+        return null;
     }
 }
