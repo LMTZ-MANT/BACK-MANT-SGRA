@@ -91,29 +91,40 @@ public class ExcelHelper {
                 if (identificacion.isEmpty())
                     continue;
 
-                // Combinar teléfonos si hay dos
-                String telefono = (!telefono2.isEmpty()) ? telefono1 + " / " + telefono2 : telefono1;
-
-                // El nombre viene en formato NOMBRES APELLIDOS
-                String[] partes = splitNombreApellido(nombreCompleto, false);
-
-                StudentLoadDTO estudiante = new StudentLoadDTO();
-                estudiante.setIdentificacion(identificacion);
-                estudiante.setNombres(partes[0]);
-                estudiante.setApellidos(partes[1]);
-                estudiante.setCorreo(correo);
-                estudiante.setTelefono(telefono);
-                estudiante.setCarreraTexto(carreraTexto);
-                estudiante.setModalidadTexto(modalidadTexto);
-
-                estudiantes.add(estudiante);
+                estudiantes.add(crearEstudiante(nombreCompleto, identificacion, correo,telefono1, telefono2, carreraTexto, modalidadTexto));
             }
             return estudiantes;
         } catch (Exception e) {
             throw new RuntimeException("Error al parsear Excel .xlsx de Estudiantes con POI: " + e.getMessage());
         }
     }
+    
+    private static StudentLoadDTO crearEstudiante(
+        String nombreCompleto,
+        String identificacion,
+        String correo,
+        String telefono1,
+        String telefono2,
+        String carreraTexto,
+        String modalidadTexto) {
 
+    String telefono = (!telefono2.isEmpty())
+            ? telefono1 + " / " + telefono2
+            : telefono1;
+
+    String[] partes = splitNombreApellido(nombreCompleto, false);
+
+    StudentLoadDTO estudiante = new StudentLoadDTO();
+    estudiante.setIdentificacion(identificacion);
+    estudiante.setNombres(partes[0]);
+    estudiante.setApellidos(partes[1]);
+    estudiante.setCorreo(correo);
+    estudiante.setTelefono(telefono);
+    estudiante.setCarreraTexto(carreraTexto);
+    estudiante.setModalidadTexto(modalidadTexto);
+
+    return estudiante;
+}
     // =====================================================================
     // DOCENTE.xls
     // Formato:
@@ -764,22 +775,7 @@ public class ExcelHelper {
                 if (identificacion.isEmpty())
                     continue;
 
-                // Combinar teléfonos si hay dos
-                String telefono = (!telefono2.isEmpty()) ? telefono1 + " / " + telefono2 : telefono1;
-
-                // El nombre viene en formato NOMBRES APELLIDOS
-                String[] partes = splitNombreApellido(nombreCompleto, false);
-
-                StudentLoadDTO estudiante = new StudentLoadDTO();
-                estudiante.setIdentificacion(identificacion);
-                estudiante.setNombres(partes[0]);
-                estudiante.setApellidos(partes[1]);
-                estudiante.setCorreo(correo);
-                estudiante.setTelefono(telefono);
-                estudiante.setCarreraTexto(carreraTexto);
-                estudiante.setModalidadTexto(modalidadTexto);
-
-                estudiantes.add(estudiante);
+                estudiantes.add(crearEstudiante(nombreCompleto, identificacion, correo,telefono1, telefono2, carreraTexto, modalidadTexto));
             }
             return estudiantes;
         } catch (Exception e) {
