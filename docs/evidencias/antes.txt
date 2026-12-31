@@ -1,0 +1,9 @@
+[INFO] Running com.CLMTZ.Backend.BackendApplicationTests
+java.lang.IllegalStateException: Failed to configure KeyVault property source 'azure-key-vault-secret-property-source-0'
+Caused by: java.lang.IllegalStateException: Failed to configure KeyVault property source 'azure-key-vault-secret-property-source-0'
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 11.14 s <<< FAILURE! -- in com.CLMTZ.Backend.BackendApplicationTests
+Caused by: java.lang.IllegalStateException: Failed to configure KeyVault property source 'azure-key-vault-secret-property-source-0'
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Total time:  58.040 s
+[INFO] Finished at: 2026-12-29T17:18:32-05:00

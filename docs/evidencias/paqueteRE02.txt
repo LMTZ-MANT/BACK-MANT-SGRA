@@ -1,0 +1,5 @@
+Backend-0.0.1-SNAPSHOT.jar
+BOOT-INF/lib/postgresql-42.7.10.jar
+src/main vs. 320c712: sin cambios
+application.properties: idéntico al original
+H2, application-test.properties y BackendApplicationTests: ausentes
